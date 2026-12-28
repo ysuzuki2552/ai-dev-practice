@@ -16,6 +16,18 @@
 - 新しいフォルダ `ai-dev-practice` と、新しいGitHubリポジトリに作る。
 - リポジトリは**公開**の想定(無料プランでは、ブランチ保護に公開が必要)
 
+## 今回作るもの
+
+| 今回作るもの | その説明 |
+| --- | --- |
+| `CLAUDE.md` | Claudeが会話の最初に読む、このリポジトリの約束とコマンド |
+| `docs/coding-rules.md` | コードを書くときの規約(5項目程度)と、その理由 |
+| `.github/workflows/ci.yml` | PRとmainへのpushのたびに、GitHub上で `npm run check` を自動実行する |
+| `.github/pull_request_template.md` | PRの説明欄に最初から入る見出し。目的や確かめたことの書き漏れを防ぐ |
+| ブランチ保護 | CIが成功したPRだけをmainにマージできるようにするGitHubの設定 |
+| GitHub Issues | やりたいことを1件ずつ書く場所。作業の出発点になる |
+| `.claude/skills/implement-issue/SKILL.md` | Issueを読んで計画・実装・テスト・PR作成まで進める手順書 |
+
 ## 進め方
 
 各ステップは「Claudeが目的を説明 → 作る → あなたが動かして確かめる → コミット」で区切り、確認が済むまで次へ進まない。
