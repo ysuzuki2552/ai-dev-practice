@@ -44,6 +44,7 @@ MCP接続、E2Eテスト、複数環境は、必要になるまで入れない�
 
 - Actions・Node・ライブラリの版は、作る時点の公式情報で確認する
 - `package-lock.json` をコミットする(`npm ci` に必要)
+- Windowsでは、作業パスのドライブ文字が小文字(`c:\`)だとVitestが `reading 'config'` のエラーで落ちる。`cd /c/Users/...`(PowerShellは `C:\Users\...`)で移動してから実行する。ステップ2で `CLAUDE.md` に書く
 - `ci.yml` の権限は `contents: read` のみ。Secretsは使わない
 - リポジトリ作成とpushは外部公開になるため、直前に確認を取る
 
@@ -59,7 +60,7 @@ MCP接続、E2Eテスト、複数環境は、必要になるまで入れない�
 ステップが終わるたびに更新する。
 
 - [x] 0. フォルダ、git、GitHub CLI(ログイン済み)
-- [ ] 1. 最小アプリ
+- [x] 1. 最小アプリ
 - [ ] 2. CLAUDE.md と規約
 - [ ] 3. CI
 - [ ] 4. ブランチ保護
