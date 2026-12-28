@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# 秘密情報は絶対にコミットしない
+.env
+.env.*
+
+# Claude Codeの個人用設定
+.claude/settings.local.json
