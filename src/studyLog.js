@@ -44,6 +44,14 @@ export function sortByDateDesc(logs) {
   return [...logs].sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/**
+ * 選んだテーマの記録だけを、新しい配列で返す。topic が空文字なら全件を返す。
+ * 空のテーマは登録できないので、空文字なら実在のテーマ名と重ならない。
+ */
+export function filterByTopic(logs, topic) {
+  return logs.filter((log) => topic === "" || log.topic === topic);
+}
+
 /** テーマごとの合計時間を、多い順に返す。 */
 export function totalMinutesByTopic(logs) {
   const totals = new Map();

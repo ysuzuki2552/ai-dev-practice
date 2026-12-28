@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  filterByTopic,
   parseStudyLog,
   sortByDateDesc,
   totalMinutesByTopic,
@@ -64,6 +65,39 @@ describe("sortByDateDesc", () => {
       "2026-01-01",
     ]);
     expect(logs[0].date).toBe("2026-01-01");
+  });
+});
+
+describe("filterByTopic", () => {
+  const logs = [
+    { topic: "Git", minutes: 30 },
+    { topic: "GitHub", minutes: 50 },
+    { topic: "すべて", minutes: 20 },
+    { topic: "Git", minutes: 40 },
+  ];
+
+  it("完全に一致するテーマの記録だけを返し、元の配列は変えない", () => {
+    const original = structuredClone(logs);
+    expect(filterByTopic(logs, "Git")).toEqual([logs[0], logs[3]]);
+    expect(logs).toEqual(original);
+  });
+
+  it("空文字なら全件を新しい配列で返す", () => {
+    const result = filterByTopic(logs, "");
+    expect(result).toEqual(logs);
+    expect(result).not.toBe(logs);
+  });
+
+  it("「すべて」という名前のテーマでも、その記録だけに絞れる", () => {
+    expect(filterByTopic(logs, "すべて")).toEqual([logs[2]]);
+  });
+
+  it("一致する記録がなければ空の配列を返す", () => {
+    expect(filterByTopic(logs, "CI")).toEqual([]);
+  });
+
+  it.each(["", "Git"])("記録が0件なら「%s」でも空の配列を返す", (topic) => {
+    expect(filterByTopic([], topic)).toEqual([]);
   });
 });
 

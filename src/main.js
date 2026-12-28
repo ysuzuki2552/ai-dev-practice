@@ -1,4 +1,5 @@
 import {
+  filterByTopic,
   parseStudyLog,
   sortByDateDesc,
   totalMinutesByTopic,
@@ -9,6 +10,7 @@ const STORAGE_KEY = "study-logs";
 const form = document.querySelector("#log-form");
 const errorList = document.querySelector("#errors");
 const totalsBody = document.querySelector("#totals");
+const topicFilter = document.querySelector("#topic-filter");
 const logsBody = document.querySelector("#logs");
 
 function loadLogs() {
@@ -32,14 +34,36 @@ function createRow(values) {
   return row;
 }
 
+function createOption(value, label) {
+  const option = createElement("option", label);
+  option.value = value;
+  return option;
+}
+
+function renderTopicFilter(logs) {
+  // 選択肢を作り直すと選択が消えるので、控えておいて戻す
+  const selected = topicFilter.value;
+  const topics = [...new Set(logs.map((log) => log.topic))].sort((a, b) =>
+    a.localeCompare(b, "ja"),
+  );
+  topicFilter.replaceChildren(
+    createOption("", "すべて"),
+    ...topics.map((topic) => createOption(topic, topic)),
+  );
+  // 別のタブなどで記録が消えていたら、空欄にせず「すべて」に戻す
+  topicFilter.value = topics.includes(selected) ? selected : "";
+}
+
 function render(logs) {
+  renderTopicFilter(logs);
+
   totalsBody.replaceChildren(
     ...totalMinutesByTopic(logs).map((total) =>
       createRow([total.topic, total.minutes]),
     ),
   );
   logsBody.replaceChildren(
-    ...sortByDateDesc(logs).map((log) =>
+    ...sortByDateDesc(filterByTopic(logs, topicFilter.value)).map((log) =>
       createRow([log.date, log.topic, log.minutes]),
     ),
   );
@@ -60,5 +84,7 @@ form.addEventListener("submit", (event) => {
   form.elements.minutes.value = "";
   form.elements.topic.focus();
 });
+
+topicFilter.addEventListener("change", () => render(loadLogs()));
 
 render(loadLogs());
