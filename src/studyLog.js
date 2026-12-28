@@ -29,7 +29,7 @@ export function parseStudyLog(input) {
   } else if (topic.length > MAX_TOPIC_LENGTH) {
     errors.push(`テーマは${MAX_TOPIC_LENGTH}文字以内で入力してください`);
   }
-  if (!/^\d+$/.test(minutesText) || minutes < 1 || minutes > MAX_MINUTES) {
+  if (!/^\d+$/.test(minutesText) || minutes < 1 || minutes >= MAX_MINUTES) {
     errors.push(`時間は1〜${MAX_MINUTES}の整数で入力してください`);
   }
 
