@@ -22,9 +22,14 @@ label {
 }
 
 input,
+select,
 button {
   padding: 8px;
   font: inherit;
+}
+
+.filter {
+  margin-bottom: 12px;
 }
 
 #errors {
