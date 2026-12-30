@@ -9,3 +9,6 @@ coverage/
 
 # Claude Codeの個人用設定
 .claude/settings.local.json
+
+# Firebase CLIが作る一時ファイル
+.firebase/
