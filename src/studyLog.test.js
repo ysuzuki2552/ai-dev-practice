@@ -3,6 +3,7 @@ import {
   filterByTopic,
   parseStudyLog,
   sortByDateDesc,
+  totalMinutes,
   totalMinutesByTopic,
 } from "./studyLog.js";
 
@@ -98,6 +99,25 @@ describe("filterByTopic", () => {
 
   it.each(["", "Git"])("記録が0件なら「%s」でも空の配列を返す", (topic) => {
     expect(filterByTopic([], topic)).toEqual([]);
+  });
+});
+
+describe("totalMinutes", () => {
+  it("記録がなければ0を返す", () => {
+    expect(totalMinutes([])).toBe(0);
+  });
+
+  it("記録が1件なら、その時間を返す", () => {
+    expect(totalMinutes([{ topic: "Git", minutes: 30 }])).toBe(30);
+  });
+
+  it("テーマが同じでも違っても、すべて足す", () => {
+    const logs = [
+      { topic: "Git", minutes: 30 },
+      { topic: "CI", minutes: 50 },
+      { topic: "Git", minutes: 40 },
+    ];
+    expect(totalMinutes(logs)).toBe(120);
   });
 });
 
