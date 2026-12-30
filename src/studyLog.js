@@ -52,6 +52,11 @@ export function filterByTopic(logs, topic) {
   return logs.filter((log) => topic === "" || log.topic === topic);
 }
 
+/** 全テーマを合わせた合計時間(分)を返す。 */
+export function totalMinutes(logs) {
+  return logs.reduce((sum, log) => sum + log.minutes, 0);
+}
+
 /** テーマごとの合計時間を、多い順に返す。 */
 export function totalMinutesByTopic(logs) {
   const totals = new Map();

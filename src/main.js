@@ -2,6 +2,7 @@ import {
   filterByTopic,
   parseStudyLog,
   sortByDateDesc,
+  totalMinutes,
   totalMinutesByTopic,
 } from "./studyLog.js";
 
@@ -10,6 +11,7 @@ const STORAGE_KEY = "study-logs";
 const form = document.querySelector("#log-form");
 const errorList = document.querySelector("#errors");
 const totalsBody = document.querySelector("#totals");
+const totalMinutesText = document.querySelector("#total-minutes");
 const topicFilter = document.querySelector("#topic-filter");
 const logsBody = document.querySelector("#logs");
 
@@ -62,6 +64,7 @@ function render(logs) {
       createRow([total.topic, total.minutes]),
     ),
   );
+  totalMinutesText.textContent = totalMinutes(logs);
   logsBody.replaceChildren(
     ...sortByDateDesc(filterByTopic(logs, topicFilter.value)).map((log) =>
       createRow([log.date, log.topic, log.minutes]),
